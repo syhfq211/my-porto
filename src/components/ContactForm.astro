@@ -1,0 +1,240 @@
+<form class="brief-form" id="briefForm" novalidate>
+  <div class="form-row">
+    <div class="form-field">
+      <label for="briefName">Nama</label>
+      <input
+        id="briefName"
+        name="name"
+        type="text"
+        required
+        maxlength="100"
+        placeholder="Nama Anda atau komunitas"
+        autocomplete="name"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="briefContact">Kontak (Discord / Email)</label>
+      <input
+        id="briefContact"
+        name="contact"
+        type="text"
+        required
+        maxlength="120"
+        placeholder="@username atau email@domain.com"
+      />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="briefType">Jenis Projek</label>
+    <select id="briefType" name="projectType" required>
+      <option value="Custom Discord Bot">Custom Discord Bot</option>
+      <option value="Automasi Python & REST API">Automasi Python &amp; REST API</option>
+      <option value="Motion & Video Editing">Motion &amp; Video Editing</option>
+      <option value="Lainnya">Lainnya</option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="briefDesc">Deskripsi Singkat</label>
+    <textarea
+      id="briefDesc"
+      name="brief"
+      rows="3"
+      required
+      maxlength="2000"
+      placeholder="Ceritakan kebutuhan, target fitur, atau tenggat waktu projek Anda..."
+    ></textarea>
+  </div>
+
+  <!-- Honeypot anti-spam -->
+  <div class="sr-only" aria-hidden="true">
+    <label for="briefWebsite">Website</label>
+    <input id="briefWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-submit" id="briefSubmit">
+      Kirim Brief Projek
+    </button>
+    <p class="form-status" id="briefStatus" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<style>
+  .brief-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: rgba(255, 241, 230, 0.04);
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-sage);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--text-light);
+    background: rgba(39, 33, 30, 0.75);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 0.7rem 0.85rem;
+    transition: border-color var(--transition-fast);
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: rgba(183, 183, 164, 0.7);
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--c-terracotta);
+  }
+
+  .form-field select option {
+    background: var(--bg-dark);
+    color: var(--text-light);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .btn-submit {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--c-terracotta);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 6px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background: var(--c-cream-soft);
+    transform: translateY(-2px);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .form-status {
+    font-size: 0.85rem;
+    color: var(--c-sage);
+  }
+
+  .form-status.is-error {
+    color: #f3b5a6;
+  }
+
+  .form-status.is-success {
+    color: #b7e1c4;
+  }
+
+  @media (max-width: 640px) {
+    .brief-form {
+      padding: 1.25rem;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('briefForm') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('briefSubmit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('briefStatus');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !submitBtn || !statusEl) return;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get('name') ?? ''),
+      contact: String(formData.get('contact') ?? ''),
+      projectType: String(formData.get('projectType') ?? ''),
+      brief: String(formData.get('brief') ?? ''),
+      website: String(formData.get('website') ?? ''),
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengirim...';
+    statusEl.textContent = '';
+    statusEl.className = 'form-status';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (res.ok && result.ok) {
+        statusEl.textContent = 'Brief terkirim. Saya akan menghubungi Anda segera.';
+        statusEl.classList.add('is-success');
+        form.reset();
+        const showToast = (window as unknown as { showToast?: (msg: string) => void }).showToast;
+        showToast?.('Brief projek berhasil dikirim');
+      } else {
+        statusEl.textContent = result.error || 'Gagal mengirim brief. Silakan coba lagi.';
+        statusEl.classList.add('is-error');
+      }
+    } catch {
+      statusEl.textContent = 'Koneksi terganggu. Silakan hubungi lewat Email atau Discord.';
+      statusEl.classList.add('is-error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Brief Projek';
+    }
+  });
+</script>

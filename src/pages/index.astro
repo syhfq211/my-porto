@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import LiveClock from '../components/LiveClock.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
 import Footer from '../components/Footer.astro';
 import profileImage from '../assets/profile.jpg';
 
@@ -107,11 +108,57 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </div>
     </section>
 
-    <!-- Section 02: Projek -->
+    <!-- Section 02: Layanan -->
+    <section class="content-section border-top" id="layanan">
+      <div class="container section-split">
+        <div class="section-badge">
+          <span>02 / LAYANAN</span>
+        </div>
+        <div class="section-body">
+          <h2 class="section-heading">
+            Solusi teknis yang siap <span class="italic-accent">dipakai.</span>
+          </h2>
+          <div class="services-list">
+            <ServiceCard
+              number="01"
+              title="Custom Discord Bot"
+              benefit="Kurangi kerja manual moderator dan rapikan alur komunitas lewat bot yang dibuat khusus mengikuti aturan server Anda."
+              deliverables={[
+                'Slash commands & interaksi real-time',
+                'Sistem tiket, verifikasi, dan role otomatis',
+                'Audit logging & integrasi webhook eksternal',
+              ]}
+            />
+            <ServiceCard
+              number="02"
+              title="Automasi Python & REST API"
+              benefit="Ubah tugas berulang yang memakan waktu menjadi skrip terjadwal yang cepat, konsisten, dan mudah dipantau."
+              deliverables={[
+                'Sinkronisasi data antar layanan via REST API',
+                'Otomasi pengolahan file, laporan, dan notifikasi',
+                'Kode modular dengan dokumentasi penggunaan',
+              ]}
+            />
+            <ServiceCard
+              number="03"
+              title="Motion & Video Editing"
+              benefit="Bantu konten produk atau komunitas tampil lebih tajam dan terstruktur untuk kebutuhan publikasi digital."
+              deliverables={[
+                'Editing ritmis & pembersihan audio',
+                'Motion graphics dasar di After Effects',
+                'Ekspor siap unggah sesuai rasio platform',
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Projek -->
     <section class="content-section border-top" id="projek">
       <div class="container section-split">
         <div class="section-badge">
-          <span>02 / PROJEK UTAMA</span>
+          <span>03 / PROJEK UTAMA</span>
         </div>
         <div class="section-body">
           <h2 class="section-heading">
@@ -130,6 +177,20 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 tags={project.data.tags}
               />
             ))}
+          </div>
+
+          <div class="build-in-public">
+            <h3 class="bip-heading">Sedang Dikerjakan</h3>
+            <ul class="bip-list">
+              <li>
+                <span class="bip-name">porto.sureispace.my.id</span>
+                <span class="bip-desc">Migrasi penuh ke Astro, Cloudflare Worker API, dan halaman studi kasus projek.</span>
+              </li>
+              <li>
+                <span class="bip-name">Modular Discord Cog Kit</span>
+                <span class="bip-desc">Templat modul Python untuk logging server, rate-limit guard, dan integrasi webhook.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -347,6 +408,44 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   .projects-list {
     display: grid;
     gap: 1.5rem;
+  }
+
+  .build-in-public {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .bip-heading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 1rem;
+  }
+
+  .bip-list {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .bip-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.94rem;
+  }
+
+  .bip-name {
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .bip-desc {
+    color: var(--text-muted);
   }
 
   @media (max-width: 860px) {
