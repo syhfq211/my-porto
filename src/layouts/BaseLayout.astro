@@ -1,0 +1,120 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/400-italic.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/600-italic.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'sureispace — Syahfiq Hikmal Tedrika',
+  description = 'Syahfiq Hikmal Tedrika — Freelance Developer & Automation. Custom Discord Bot, automasi Python, dan solusi kode rapi untuk komunitas dan bisnis.',
+  ogImage = 'https://porto.sureispace.my.id/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://porto.sureispace.my.id');
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Syahfiq Hikmal Tedrika',
+  alternateName: 'sureispace',
+  url: 'https://porto.sureispace.my.id',
+  jobTitle: 'Freelance Developer & Automation Specialist',
+  sameAs: [
+    'https://github.com/syhfq211',
+    'https://instagram.com/makinasurei/',
+  ],
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#fbf8f5" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+</head>
+<body>
+  <slot />
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+    (window as unknown as Record<string, unknown>).showToast = (message: string) => {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    };
+
+    // Smooth anchor scrolling with sticky navbar offset
+    const navbar = document.querySelector<HTMLElement>('.navbar');
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (targetId === '#') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (targetId) {
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const navHeight = navbar ? navbar.offsetHeight : 0;
+            const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
+            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.12 });
+
+    document.querySelectorAll('.content-section, .project-showcase, .status-bar, .footer-grid').forEach((el) => {
+      el.classList.add('fade-up');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

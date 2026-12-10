@@ -1,0 +1,36 @@
+:root {
+  /* Warm Earthy Palette */
+  --c-terracotta: #cb997e;
+  --c-sand: #eddcd2;
+  --c-cream-soft: #fff1e6;
+  --c-bone: #f0efeb;
+  --c-tan: #ddbea9;
+  --c-sage: #b7b7a4;
+
+  /* Theme Mappings */
+  --bg-main: #fbf8f5;
+  --bg-card: #f5eee7;
+  --bg-dark: #27211e;
+  --text-dark: #231e1a;
+  --text-muted: #5c544e;       /* >= 6.8:1 contrast on --bg-main */
+  --text-light: #fff1e6;
+  --border-light: rgba(165, 165, 141, 0.4);
+  --border-dark: rgba(255, 241, 230, 0.14);
+  --accent: #cb997e;           /* Borders, surfaces & dark bg */
+  --accent-text: #8c4f32;      /* >= 5.6:1 contrast on light bg */
+  --status-green: #3d6349;     /* >= 6.2:1 contrast on light bg */
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  /* Spacing & Layout */
+  --container-max: 1080px;
+  --space-section: 6.5rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s var(--ease-out-expo);
+  --transition-normal: 0.35s var(--ease-out-expo);
+  --transition-smooth: 0.55s var(--ease-out-expo);
+}

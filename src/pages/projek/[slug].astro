@@ -1,0 +1,199 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<BaseLayout
+  title={`${project.data.title} — sureispace`}
+  description={project.data.summary}
+>
+  <Navbar isHome={false} />
+
+  <main class="case-study">
+    <div class="container case-container">
+      <a href="/#projek" class="back-link">
+        <span aria-hidden="true">←</span> Kembali ke Beranda
+      </a>
+
+      <header class="case-header">
+        <div class="case-meta">
+          <span class="case-number">{project.data.number}</span>
+          <span class="case-status">{project.data.status}</span>
+        </div>
+        <h1 class="case-title">{project.data.title}</h1>
+        <p class="case-stack">{project.data.stack}</p>
+        <p class="case-summary">{project.data.summary}</p>
+        <div class="case-tags">
+          {project.data.tags.map((tag) => (
+            <span class="meta-tag">{tag}</span>
+          ))}
+        </div>
+      </header>
+
+      <article class="case-body">
+        <Content />
+      </article>
+
+      <div class="case-actions">
+        <a href="#connect" class="btn-dark">Diskusikan Projek Serupa ↓</a>
+        {project.data.githubUrl && (
+          <a
+            href={project.data.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            Lihat GitHub ↗
+          </a>
+        )}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .case-study {
+    padding: 3rem 0 4rem;
+  }
+
+  .case-container {
+    max-width: 780px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .case-header {
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 2.5rem;
+  }
+
+  .case-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .case-number {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-text);
+  }
+
+  .case-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--status-green);
+    background: rgba(61, 99, 73, 0.12);
+    border: 1px solid rgba(61, 99, 73, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .case-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-stack {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    margin-bottom: 1.25rem;
+  }
+
+  .case-summary {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .meta-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--bg-card);
+    padding: 0.32rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-light);
+  }
+
+  .case-body :global(h2) {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 2rem 0 0.85rem;
+    color: var(--text-dark);
+  }
+
+  .case-body :global(p) {
+    color: var(--text-muted);
+    line-height: 1.78;
+    margin-bottom: 1rem;
+  }
+
+  .case-body :global(ul) {
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+    line-height: 1.78;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  @media (max-width: 640px) {
+    .case-title {
+      font-size: 2.1rem;
+    }
+  }
+</style>
