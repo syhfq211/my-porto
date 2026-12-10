@@ -9,65 +9,62 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastEl.classList.remove('show');
-  }, 2600);
+  }, 2400);
 }
 
-// Copy Discord ID
-const copyDiscordBtn = document.getElementById('copyDiscordBtn');
-if (copyDiscordBtn) {
-  copyDiscordBtn.addEventListener('click', async () => {
-    const discordId = copyDiscordBtn.dataset.discord || 'yukinasluwx';
+// Shared clipboard button handler with 2s inline feedback
+function bindCopyButton(button, value, toastLabel) {
+  if (!button || !value) return;
+  const defaultLabel = button.dataset.defaultLabel || button.textContent.trim();
+  let resetTimer;
+
+  button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(discordId);
-      showToast(`Discord ID disalin: @${discordId}`);
+      await navigator.clipboard.writeText(value);
+      button.textContent = 'Tersalin ✓';
+      button.classList.add('is-copied');
+      showToast(`${toastLabel} disalin: ${value}`);
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        button.textContent = defaultLabel;
+        button.classList.remove('is-copied');
+      }, 2000);
     } catch {
-      showToast('Gagal menyalin ID Discord');
+      showToast(`Gagal menyalin ${toastLabel.toLowerCase()}`);
     }
   });
 }
 
-// Copy Email
 const copyEmailBtn = document.getElementById('copyEmailBtn');
-if (copyEmailBtn) {
-  copyEmailBtn.addEventListener('click', async () => {
-    const email = copyEmailBtn.dataset.email || 'halo@syahfiq.my.id';
-    try {
-      await navigator.clipboard.writeText(email);
-      showToast(`Email disalin: ${email}`);
-    } catch {
-      showToast('Gagal menyalin email');
-    }
-  });
-}
+bindCopyButton(copyEmailBtn, copyEmailBtn?.dataset.email || 'halo@syahfiq.my.id', 'Email');
 
-// Live Local Time (WITA - UTC+8)
+const copyDiscordBtn = document.getElementById('copyDiscordBtn');
+bindCopyButton(copyDiscordBtn, copyDiscordBtn?.dataset.discord || 'yukinasluwx', 'ID Discord');
+
+// Live Local Time locked to WITA (Asia/Makassar)
 const liveTimeEl = document.getElementById('liveTime');
+const witaFormatter = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Makassar',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false
+});
+
 function updateTime() {
   if (!liveTimeEl) return;
-  const now = new Date();
-  const timeString = now.toLocaleTimeString('id-ID', {
-    timeZone: 'Asia/Makassar',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  });
-  liveTimeEl.textContent = `${timeString} WITA`;
+  liveTimeEl.textContent = `${witaFormatter.format(new Date())} WITA`;
 }
 updateTime();
 setInterval(updateTime, 30000);
 
-// Sticky Navbar with blur transition on scroll
+// Sticky Navbar scroll state
 const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
   if (!navbar) return;
-  if (window.scrollY > 40) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
 }, { passive: true });
 
-// Smooth Anchor Scrolling with offset for sticky navbar
+// Smooth Anchor Scrolling with sticky navbar offset
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     const targetId = this.getAttribute('href');
@@ -80,12 +77,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (target) {
       e.preventDefault();
       const navHeight = navbar ? navbar.offsetHeight : 0;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navHeight - 16;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   });
 });
@@ -96,6 +89,7 @@ const navLinks = document.getElementById('navLinks');
 const navBackdrop = document.getElementById('navBackdrop');
 
 function toggleMenu(show) {
+  if (!navToggle || !navLinks) return;
   const isOpen = show !== undefined ? show : !navLinks.classList.contains('active');
   navToggle.classList.toggle('active', isOpen);
   navLinks.classList.toggle('active', isOpen);
@@ -113,26 +107,25 @@ if (navToggle && navLinks) {
     navBackdrop.addEventListener('click', () => toggleMenu(false));
   }
 
-  // Close mobile menu when a nav link is clicked
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => toggleMenu(false));
   });
 
-  // Close when clicking outside
   document.addEventListener('click', (e) => {
     if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
       toggleMenu(false);
     }
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+      toggleMenu(false);
+      navToggle.focus();
+    }
+  });
 }
 
-// Subtle Intersection Observer for smooth fade-in reveal
-const observerOptions = {
-  root: null,
-  rootMargin: '0px 0px -60px 0px',
-  threshold: 0.12
-};
-
+// Scroll Reveal
 const observer = new IntersectionObserver((entries, obs) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -140,7 +133,7 @@ const observer = new IntersectionObserver((entries, obs) => {
       obs.unobserve(entry.target);
     }
   });
-}, observerOptions);
+}, { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.12 });
 
 document.querySelectorAll('.content-section, .project-showcase, .status-bar, .footer-grid').forEach(el => {
   el.classList.add('fade-up');
