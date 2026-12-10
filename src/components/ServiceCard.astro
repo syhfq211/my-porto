@@ -1,0 +1,101 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  benefit: string;
+  deliverables: string[];
+}
+
+const { number, title, benefit, deliverables } = Astro.props;
+---
+
+<article class="service-item">
+  <div class="service-head">
+    <span class="service-num">{number}</span>
+    <h3 class="service-title">{title}</h3>
+  </div>
+  <p class="service-benefit">{benefit}</p>
+  <ul class="service-list">
+    {deliverables.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .service-item {
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+  }
+
+  .service-item:last-child {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .service-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .service-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent-text);
+    letter-spacing: 0.04em;
+  }
+
+  .service-title {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .service-benefit {
+    grid-column: 1;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .service-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  .service-list li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .service-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  @media (max-width: 720px) {
+    .service-item {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .service-benefit,
+    .service-list {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>
