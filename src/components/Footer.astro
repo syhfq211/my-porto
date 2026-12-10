@@ -13,67 +13,69 @@ import ContactForm from './ContactForm.astro';
       <p class="footer-sub">
         Terbuka untuk projek freelance pembuatan bot Discord, skrip automasi Python, atau kolaborasi teknis lainnya.
       </p>
+
+      <div class="contact-list">
+        <div class="contact-row">
+          <span class="contact-type">Email</span>
+          <div class="contact-actions">
+            <a href="mailto:halo@syahfiq.my.id" id="emailLink" class="contact-val">
+              halo@syahfiq.my.id
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              id="copyEmailBtn"
+              class="btn-copy-inline"
+              data-copy="halo@syahfiq.my.id"
+              data-label="Email"
+              data-default-label="Salin"
+              aria-label="Salin alamat email"
+            >
+              Salin
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-type">Discord</span>
+          <div class="contact-actions">
+            <span class="contact-val">@yukinasluwx</span>
+            <button
+              type="button"
+              id="copyDiscordBtn"
+              class="btn-copy-inline"
+              data-copy="yukinasluwx"
+              data-label="ID Discord"
+              data-default-label="Salin ID"
+              aria-label="Salin ID Discord"
+            >
+              Salin ID
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-type">GitHub</span>
+          <a href="https://github.com/syhfq211" target="_blank" rel="noopener noreferrer" class="contact-val">
+            @syhfq211
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+            <span class="sr-only">(buka di tab baru)</span>
+          </a>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-type">Instagram</span>
+          <a href="https://instagram.com/makinasurei/" target="_blank" rel="noopener noreferrer" class="contact-val">
+            @makinasurei
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+            <span class="sr-only">(buka di tab baru)</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="footer-right">
       <ContactForm />
-
-      <div class="contact-row">
-        <span class="contact-type">Email</span>
-        <div class="contact-actions">
-          <a href="mailto:halo@syahfiq.my.id" id="emailLink" class="contact-val">
-            halo@syahfiq.my.id
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </a>
-          <button
-            type="button"
-            id="copyEmailBtn"
-            class="btn-copy-inline"
-            data-copy="halo@syahfiq.my.id"
-            data-label="Email"
-            data-default-label="Salin"
-            aria-label="Salin alamat email"
-          >
-            Salin
-          </button>
-        </div>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-type">Discord</span>
-        <div class="contact-actions">
-          <span class="contact-val">@yukinasluwx</span>
-          <button
-            type="button"
-            id="copyDiscordBtn"
-            class="btn-copy-inline"
-            data-copy="yukinasluwx"
-            data-label="ID Discord"
-            data-default-label="Salin ID"
-            aria-label="Salin ID Discord"
-          >
-            Salin ID
-          </button>
-        </div>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-type">GitHub</span>
-        <a href="https://github.com/syhfq211" target="_blank" rel="noopener noreferrer" class="contact-val">
-          @syhfq211
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-          <span class="sr-only">(buka di tab baru)</span>
-        </a>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-type">Instagram</span>
-        <a href="https://instagram.com/makinasurei/" target="_blank" rel="noopener noreferrer" class="contact-val">
-          @makinasurei
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-          <span class="sr-only">(buka di tab baru)</span>
-        </a>
-      </div>
     </div>
   </div>
 
@@ -93,9 +95,10 @@ import ContactForm from './ContactForm.astro';
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 1fr 1.05fr;
     gap: 4.5rem;
-    padding-bottom: 5.5rem;
+    align-items: start;
+    padding-bottom: 5rem;
     border-bottom: 1px solid var(--border-dark);
   }
 
@@ -133,15 +136,19 @@ import ContactForm from './ContactForm.astro';
   .footer-right {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 0.5rem;
+    justify-content: flex-start;
+  }
+
+  .contact-list {
+    margin-top: 2.25rem;
+    border-top: 1px solid var(--border-dark);
   }
 
   .contact-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.2rem 0;
+    padding: 0.95rem 0;
     border-bottom: 1px solid var(--border-dark);
     transition: border-color var(--transition-normal);
   }
