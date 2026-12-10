@@ -1,0 +1,406 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import LiveClock from '../components/LiveClock.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Footer from '../components/Footer.astro';
+import profileImage from '../assets/profile.jpg';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <Navbar isHome={true} />
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text-col">
+          <div class="tag-label">
+            <span class="square-bullet" aria-hidden="true"></span> FREELANCE DEVELOPER &bull; AUTOMATION
+          </div>
+          <h1 class="hero-title">
+            Syahfiq Hikmal<br />
+            <span class="italic-accent">Tedrika.</span>
+          </h1>
+          <p class="hero-tagline">
+            Custom Discord Bot &amp; Automasi Python<br />
+            untuk komunitas dan bisnis yang efisien.
+          </p>
+          <p class="hero-bio">
+            Membantu pemilik server, komunitas, dan bisnis memangkas kerja manual lewat bot interaktif, integrasi webhook, serta skrip automasi yang terstruktur dan mudah dirawat.
+          </p>
+          <div class="hero-cta-wrap">
+            <a href="#connect" class="btn-dark">
+              <span>Ajukan Projek</span>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+            </a>
+            <a href="#projek" class="btn-secondary">
+              <span>Lihat Projek</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-col">
+          <div class="arch-frame" id="archFrame">
+            <Image
+              src={profileImage}
+              alt="Foto profil Syahfiq Hikmal Tedrika"
+              width={320}
+              height={420}
+              fetchpriority="high"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="container status-flex">
+        <div class="status-item">
+          <span class="label">STATUS</span>
+          <span class="value status-available">
+            <span class="status-dot" aria-hidden="true"></span>
+            Tersedia untuk Projek Freelance
+          </span>
+        </div>
+        <div class="status-item right">
+          <span class="value">STMIK Widya Cipta Dharma</span>
+          <LiveClock />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 01: Tentang -->
+    <section class="content-section" id="tentang">
+      <div class="container section-split">
+        <div class="section-badge">
+          <span>01 / TENTANG</span>
+          <span class="badge-arrow" aria-hidden="true">↘</span>
+        </div>
+        <div class="section-body">
+          <h2 class="section-heading">
+            Eksplorasi, logika,<br />
+            dan solusi yang <span class="italic-accent">terukur.</span>
+          </h2>
+          <div class="two-columns">
+            <p>
+              Saya Syahfiq Hikmal Tedrika, mahasiswa Informatika di STMIK Widya Cipta Dharma yang membangun sistem automasi dan perangkat lunak berbasis Python.
+            </p>
+            <p>
+              Sehari-hari saya menangani pembuatan bot Discord modular, integrasi REST API, automasi alur kerja berulang, hingga penyuntingan video untuk kebutuhan konten digital.
+            </p>
+          </div>
+          <div class="pill-tags">
+            <span class="pill">Python</span>
+            <span class="pill">Discord.py</span>
+            <span class="pill">REST API</span>
+            <span class="pill">Git</span>
+            <span class="pill">After Effects</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Projek -->
+    <section class="content-section border-top" id="projek">
+      <div class="container section-split">
+        <div class="section-badge">
+          <span>02 / PROJEK UTAMA</span>
+        </div>
+        <div class="section-body">
+          <h2 class="section-heading">
+            Karya adalah bentuk dari <span class="italic-accent">praktik.</span>
+          </h2>
+
+          <div class="projects-list">
+            {projects.map((project) => (
+              <ProjectCard
+                slug={project.slug}
+                number={project.data.number}
+                title={project.data.title}
+                stack={project.data.stack}
+                status={project.data.status}
+                summary={project.data.summary}
+                tags={project.data.tags}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: 3.5rem 0 5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .tag-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .square-bullet {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-text);
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  .hero-title {
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--text-dark);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-title:hover .italic-accent {
+    transform: skewX(-4deg);
+  }
+
+  .hero-tagline {
+    font-size: 1.18rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text-dark);
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-bio {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    line-height: 1.72;
+    max-width: 50ch;
+    margin-bottom: 2.35rem;
+  }
+
+  .hero-cta-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .btn-icon {
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: transform var(--transition-normal);
+  }
+
+  .btn-dark:hover .btn-icon {
+    transform: translateY(2px);
+  }
+
+  .hero-image-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .arch-frame {
+    width: 320px;
+    height: 420px;
+    border-top-left-radius: 160px;
+    border-top-right-radius: 160px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(39, 33, 30, 0.1);
+    border: 1px solid var(--border-light);
+    background-color: var(--c-sand);
+    position: relative;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-normal);
+  }
+
+  .arch-frame:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 28px 60px rgba(39, 33, 30, 0.16);
+  }
+
+  .arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+
+  .arch-frame:hover img {
+    transform: scale(1.045);
+  }
+
+  .status-bar {
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.15rem 0;
+    background-color: rgba(237, 220, 210, 0.25);
+  }
+
+  .status-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .status-item .label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-text);
+  }
+
+  .status-item .value {
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .status-available {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--status-green);
+    flex-shrink: 0;
+  }
+
+  .status-item.right {
+    gap: 1.2rem;
+  }
+
+  .status-item.right .value {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8rem;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.78;
+    margin-bottom: 2.5rem;
+  }
+
+  .pill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--c-bone);
+    color: var(--text-dark);
+    cursor: default;
+    transition: transform var(--transition-normal), border-color var(--transition-normal), background-color var(--transition-normal), color var(--transition-normal);
+  }
+
+  .pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-text);
+    background: #fff;
+    color: var(--accent-text);
+  }
+
+  .projects-list {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .arch-frame {
+      width: 240px;
+      height: 320px;
+    }
+
+    .two-columns {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .hero-bio {
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    .arch-frame {
+      width: 220px;
+      height: 290px;
+    }
+
+    .status-flex {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.85rem;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+<span class="live-time" id="liveTime" aria-label="Waktu lokal Makassar">10:00 WITA</span>
+
+<style>
+  .live-time {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    background: rgba(203, 153, 126, 0.16);
+    border: 1px solid var(--border-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<script>
+  const liveTimeEl = document.getElementById('liveTime');
+  const witaFormatter = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Makassar',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+
+  function updateTime() {
+    if (!liveTimeEl) return;
+    liveTimeEl.textContent = `${witaFormatter.format(new Date())} WITA`;
+  }
+
+  updateTime();
+  setInterval(updateTime, 30000);
+</script>

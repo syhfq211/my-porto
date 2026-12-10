@@ -1,0 +1,306 @@
+<footer class="footer-section" id="connect">
+  <div class="container footer-grid">
+    <div class="footer-left">
+      <div class="footer-badge">03 / MARI TERHUBUNG</div>
+      <h2 class="footer-heading">
+        Punya ide projek?<br />
+        Mari <span class="footer-italic">diskusikan.</span>
+      </h2>
+      <p class="footer-sub">
+        Terbuka untuk projek freelance pembuatan bot Discord, skrip automasi Python, atau kolaborasi teknis lainnya.
+      </p>
+    </div>
+
+    <div class="footer-right">
+      <div class="contact-row">
+        <span class="contact-type">Email</span>
+        <div class="contact-actions">
+          <a href="mailto:halo@syahfiq.my.id" id="emailLink" class="contact-val">
+            halo@syahfiq.my.id
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            id="copyEmailBtn"
+            class="btn-copy-inline"
+            data-copy="halo@syahfiq.my.id"
+            data-label="Email"
+            data-default-label="Salin"
+            aria-label="Salin alamat email"
+          >
+            Salin
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-type">Discord</span>
+        <div class="contact-actions">
+          <span class="contact-val">@yukinasluwx</span>
+          <button
+            type="button"
+            id="copyDiscordBtn"
+            class="btn-copy-inline"
+            data-copy="yukinasluwx"
+            data-label="ID Discord"
+            data-default-label="Salin ID"
+            aria-label="Salin ID Discord"
+          >
+            Salin ID
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-type">GitHub</span>
+        <a href="https://github.com/syhfq211" target="_blank" rel="noopener noreferrer" class="contact-val">
+          @syhfq211
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+          <span class="sr-only">(buka di tab baru)</span>
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-type">Instagram</span>
+        <a href="https://instagram.com/makinasurei/" target="_blank" rel="noopener noreferrer" class="contact-val">
+          @makinasurei
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+          <span class="sr-only">(buka di tab baru)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Syahfiq Hikmal Tedrika</p>
+    <a href="#" class="back-to-top">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer-section {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 6.5rem 0 3.5rem;
+    margin-top: 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4.5rem;
+    padding-bottom: 5.5rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .footer-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--c-terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-heading {
+    font-size: 2.9rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-light);
+    margin-bottom: 1.35rem;
+  }
+
+  .footer-italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--c-terracotta);
+    font-family: var(--font-serif);
+  }
+
+  .footer-sub {
+    font-size: 0.96rem;
+    color: var(--c-sage);
+    line-height: 1.7;
+    max-width: 42ch;
+  }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border-dark);
+    transition: border-color var(--transition-normal);
+  }
+
+  .contact-row:hover {
+    border-color: rgba(203, 153, 126, 0.4);
+  }
+
+  .contact-type {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--c-sage);
+    font-weight: 600;
+    transition: color var(--transition-fast);
+  }
+
+  .contact-row:hover .contact-type {
+    color: var(--c-terracotta);
+  }
+
+  .contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .contact-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: transform var(--transition-normal), color var(--transition-normal);
+  }
+
+  a.contact-val:hover {
+    color: var(--c-terracotta);
+    transform: translateX(4px);
+  }
+
+  .contact-arrow {
+    color: var(--c-terracotta);
+    font-size: 0.9rem;
+    transition: transform var(--transition-normal);
+  }
+
+  a.contact-val:hover .contact-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-copy-inline {
+    background: rgba(255, 241, 230, 0.08);
+    border: 1px solid var(--border-dark);
+    color: var(--c-sage);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.28rem 0.65rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .btn-copy-inline:hover {
+    background: var(--c-terracotta);
+    border-color: var(--c-terracotta);
+    color: var(--bg-dark);
+  }
+
+  .btn-copy-inline.is-copied {
+    background: var(--status-green);
+    border-color: var(--status-green);
+    color: #fff;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2.8rem;
+    font-size: 0.84rem;
+    color: var(--c-sage);
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--c-sage);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast), transform var(--transition-normal);
+  }
+
+  .back-to-top:hover {
+    color: var(--c-terracotta);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-section {
+      padding: 4.5rem 0 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-heading {
+      font-size: 2.1rem;
+      line-height: 1.2;
+    }
+
+    .contact-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 1rem 0;
+    }
+
+    .contact-val {
+      font-size: 0.98rem;
+      word-break: break-all;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-top: 2rem;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const value = button.dataset.copy;
+    const label = button.dataset.label || 'Teks';
+    const defaultLabel = button.dataset.defaultLabel || button.textContent?.trim() || 'Salin';
+    if (!value) return;
+
+    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    button.addEventListener('click', async () => {
+      const showToast = (window as unknown as { showToast?: (msg: string) => void }).showToast;
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = 'Tersalin ✓';
+        button.classList.add('is-copied');
+        showToast?.(`${label} disalin: ${value}`);
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          button.textContent = defaultLabel;
+          button.classList.remove('is-copied');
+        }, 2000);
+      } catch {
+        showToast?.(`Gagal menyalin ${label.toLowerCase()}`);
+      }
+    });
+  });
+</script>
