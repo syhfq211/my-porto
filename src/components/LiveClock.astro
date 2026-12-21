@@ -1,5 +1,5 @@
 <span class="live-time">
-  <span class="sr-only">Waktu lokal Makassar</span>
+  <span class="sr-only">Waktu lokal Samarinda</span>
   <span id="liveTime">10:00 WITA</span>
 </span>
 
@@ -14,6 +14,7 @@
 
 <script>
   const liveTimeEl = document.getElementById('liveTime');
+  // Samarinda is WITA (UTC+8); Asia/Makassar is the IANA zone for that offset.
   const witaFormatter = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Makassar',
     hour: '2-digit',
