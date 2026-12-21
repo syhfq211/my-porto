@@ -21,9 +21,9 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout */
-  --container-max: 1200px;
-  --gutter: 2rem;
-  --space-section: clamp(4rem, 8vw, 7rem);
+  --container-max: 1280px;
+  --gutter: 1.5rem;
+  --space-section: clamp(4rem, 8vw, 8rem);
 
   /* Shape */
   --r-tag: 4px;

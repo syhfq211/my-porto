@@ -457,18 +457,35 @@ const stack = ['Python', 'Discord.py', 'REST API', 'TypeScript', 'Cloudflare', '
   /* ---------- Responsive ---------- */
 
   @media (max-width: 900px) {
+    /* Tablet: keep the plate beside the copy so the right column isn't a void */
     .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 2rem;
+      align-items: start;
     }
 
     .plate {
-      justify-self: start;
-      max-width: 340px;
+      justify-self: end;
+      max-width: none;
+      margin-top: 0.5rem;
     }
 
-    .plate:hover {
-      transform: rotate(-1.1deg);
+    /* Facts need the full row once the copy column narrows */
+    .hero-facts {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      max-width: none;
+    }
+
+    .hero-facts div {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .hero-facts dt {
+      margin-bottom: 0;
+      min-width: 5.5rem;
     }
 
     .prose-two {
@@ -481,25 +498,26 @@ const stack = ['Python', 'Discord.py', 'REST API', 'TypeScript', 'Cloudflare', '
     }
   }
 
+  @media (max-width: 760px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    .plate {
+      justify-self: start;
+      max-width: 420px;
+      margin-top: 0;
+    }
+
+    .plate:hover {
+      transform: rotate(-1.1deg);
+    }
+  }
+
   @media (max-width: 640px) {
     .hero {
       padding: 1.75rem 0 3rem;
-    }
-
-    .hero-facts {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
-    .hero-facts div {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .hero-facts dt {
-      margin-bottom: 0;
-      min-width: 5.5rem;
     }
   }
 </style>
