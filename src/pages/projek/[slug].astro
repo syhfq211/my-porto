@@ -59,6 +59,16 @@ const { Content } = await project.render();
             Lihat GitHub ↗
           </a>
         )}
+        {project.data.liveUrl && (
+          <a
+            href={project.data.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            Buka Situs ↗
+          </a>
+        )}
       </div>
     </div>
   </main>

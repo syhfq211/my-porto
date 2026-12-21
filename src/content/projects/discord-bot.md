@@ -1,6 +1,6 @@
 ---
 title: "Discord Bot"
-number: "01"
+number: "02"
 stack: "Python • Discord.py"
 status: "Active Project"
 tags:
