@@ -7,9 +7,11 @@ interface Props {
   status: string;
   summary: string;
   tags: string[];
+  liveUrl?: string;
 }
 
-const { slug, number, title, stack, status, summary, tags } = Astro.props;
+const { slug, number, title, stack, status, summary, tags, liveUrl } =
+  Astro.props;
 ---
 
 <article class="project-showcase">
@@ -30,9 +32,20 @@ const { slug, number, title, stack, status, summary, tags } = Astro.props;
         <span class="meta-tag">{tag}</span>
       ))}
     </div>
-    <a href={`/projek/${slug}`} class="project-detail-link">
-      Lihat detail <span aria-hidden="true">→</span>
-    </a>
+    {liveUrl ? (
+      <a
+        href={liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-detail-link"
+      >
+        Buka Situs <span aria-hidden="true">↗</span>
+      </a>
+    ) : (
+      <a href={`/projek/${slug}`} class="project-detail-link">
+        Lihat detail <span aria-hidden="true">→</span>
+      </a>
+    )}
   </div>
 </article>
 

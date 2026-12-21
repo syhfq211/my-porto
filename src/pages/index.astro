@@ -175,6 +175,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 status={project.data.status}
                 summary={project.data.summary}
                 tags={project.data.tags}
+                liveUrl={project.data.liveUrl}
               />
             ))}
           </div>
