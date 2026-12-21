@@ -1,10 +1,11 @@
 <form class="brief-form" id="briefForm" novalidate>
-  <div class="form-header">
-    <h3 class="form-title">Kirim Brief Singkat</h3>
-    <p class="form-hint">Pesan diteruskan langsung ke Discord saya.</p>
+  <div class="form-head">
+    <h3 class="form-title">Kirim brief singkat</h3>
+    <p class="form-note">Pesan diteruskan langsung ke Discord saya</p>
   </div>
-  <div class="form-row">
-    <div class="form-field">
+
+  <div class="form-grid">
+    <div class="field">
       <label for="briefName">Nama</label>
       <input
         id="briefName"
@@ -17,8 +18,8 @@
       />
     </div>
 
-    <div class="form-field">
-      <label for="briefContact">Kontak (Discord / Email)</label>
+    <div class="field">
+      <label for="briefContact">Kontak</label>
       <input
         id="briefContact"
         name="contact"
@@ -30,38 +31,36 @@
     </div>
   </div>
 
-  <div class="form-field">
-    <label for="briefType">Jenis Projek</label>
+  <div class="field">
+    <label for="briefType">Jenis projek</label>
     <select id="briefType" name="projectType" required>
       <option value="Custom Discord Bot">Custom Discord Bot</option>
-      <option value="Automasi Python & REST API">Automasi Python &amp; REST API</option>
-      <option value="Motion & Video Editing">Motion &amp; Video Editing</option>
+      <option value="Automasi Python &amp; REST API">Automasi Python &amp; REST API</option>
+      <option value="Motion &amp; Video Editing">Motion &amp; Video Editing</option>
       <option value="Lainnya">Lainnya</option>
     </select>
   </div>
 
-  <div class="form-field">
-    <label for="briefDesc">Deskripsi Singkat</label>
+  <div class="field">
+    <label for="briefDesc">Deskripsi singkat</label>
     <textarea
       id="briefDesc"
       name="brief"
       rows="3"
       required
       maxlength="2000"
-      placeholder="Ceritakan kebutuhan, target fitur, atau tenggat waktu projek Anda..."
+      placeholder="Kebutuhan, target fitur, atau tenggat waktu projek"
     ></textarea>
   </div>
 
-  <!-- Honeypot anti-spam -->
+  <!-- Honeypot -->
   <div class="sr-only" aria-hidden="true">
     <label for="briefWebsite">Website</label>
     <input id="briefWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
-  <div class="form-actions">
-    <button type="submit" class="btn-submit" id="briefSubmit">
-      Kirim Brief Projek
-    </button>
+  <div class="form-foot">
+    <button type="submit" class="submit" id="briefSubmit">Kirim brief</button>
     <p class="form-status" id="briefStatus" role="status" aria-live="polite"></p>
   </div>
 </form>
@@ -70,134 +69,149 @@
   .brief-form {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
-    padding: 2rem;
-    border: 1px solid var(--border-dark);
-    border-radius: 10px;
-    background: rgba(255, 241, 230, 0.035);
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--rule-invert);
+    border-radius: var(--r-card);
+    background-color: rgba(250, 250, 248, 0.03);
   }
 
-  .form-header {
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border-dark);
+  .form-head {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule-invert);
   }
 
   .form-title {
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--text-light);
     margin-bottom: 0.25rem;
   }
 
-  .form-hint {
-    font-size: 0.84rem;
-    color: var(--c-sage);
+  .form-note {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    color: #9a948b;
   }
 
-  .form-row {
+  .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
 
-  .form-field {
+  .field {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.375rem;
+    min-width: 0;
   }
 
-  .form-field label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-sage);
+  .field label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+    color: #a8a29a;
   }
 
-  .form-field input,
-  .form-field select,
-  .form-field textarea {
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
     font-family: var(--font-sans);
-    font-size: 0.92rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
     color: var(--text-light);
-    background: #1d1816;
-    border: 1px solid rgba(255, 241, 230, 0.18);
-    border-radius: 6px;
-    padding: 0.72rem 0.9rem;
-    transition: border-color var(--transition-fast);
+    background-color: #141414;
+    border: 1px solid rgba(250, 250, 248, 0.16);
+    border-radius: var(--r-control);
+    padding: 0.625rem 0.75rem;
+    transition: border-color var(--t-fast) var(--ease);
   }
 
-  .form-field input::placeholder,
-  .form-field textarea::placeholder {
-    color: rgba(183, 183, 164, 0.7);
+  .field textarea {
+    resize: vertical;
+    min-height: 5.5rem;
   }
 
-  .form-field input:focus,
-  .form-field select:focus,
-  .form-field textarea:focus {
-    outline: none;
-    border-color: var(--c-terracotta);
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: rgba(168, 162, 154, 0.62);
   }
 
-  .form-field select option {
-    background: var(--bg-dark);
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--kraft);
+    outline-offset: 1px;
+    border-color: var(--kraft);
+  }
+
+  .field select option {
+    background-color: #141414;
     color: var(--text-light);
   }
 
-  .form-actions {
+  .form-foot {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-top: 0.25rem;
   }
 
-  .btn-submit {
+  .submit {
     font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    background: var(--c-terracotta);
-    color: var(--bg-dark);
-    border: none;
-    border-radius: 6px;
-    padding: 0.8rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    min-height: 42px;
+    padding: 0 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-control);
+    background-color: var(--kraft);
+    color: #1a1a1a;
     cursor: pointer;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
 
-  .btn-submit:hover:not(:disabled) {
-    background: var(--c-cream-soft);
-    transform: translateY(-2px);
+  .submit:hover:not(:disabled) {
+    background-color: #d3b992;
   }
 
-  .btn-submit:disabled {
-    opacity: 0.65;
+  .submit:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .submit:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
   }
 
   .form-status {
-    font-size: 0.85rem;
-    color: var(--c-sage);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #a8a29a;
   }
 
   .form-status.is-error {
-    color: #f3b5a6;
+    color: #eda79a;
   }
 
   .form-status.is-success {
-    color: #b7e1c4;
+    color: #a9cba0;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 560px) {
     .brief-form {
       padding: 1.25rem;
     }
 
-    .form-row {
+    .form-grid {
       grid-template-columns: 1fr;
     }
 
-    .btn-submit {
+    .submit {
       width: 100%;
     }
   }
@@ -208,8 +222,8 @@
   const submitBtn = document.getElementById('briefSubmit') as HTMLButtonElement | null;
   const statusEl = document.getElementById('briefStatus');
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
     if (!form || !submitBtn || !statusEl) return;
 
     if (!form.checkValidity()) {
@@ -217,17 +231,17 @@
       return;
     }
 
-    const formData = new FormData(form);
+    const data = new FormData(form);
     const payload = {
-      name: String(formData.get('name') ?? ''),
-      contact: String(formData.get('contact') ?? ''),
-      projectType: String(formData.get('projectType') ?? ''),
-      brief: String(formData.get('brief') ?? ''),
-      website: String(formData.get('website') ?? ''),
+      name: String(data.get('name') ?? ''),
+      contact: String(data.get('contact') ?? ''),
+      projectType: String(data.get('projectType') ?? ''),
+      brief: String(data.get('brief') ?? ''),
+      website: String(data.get('website') ?? ''),
     };
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Mengirim...';
+    submitBtn.textContent = 'Mengirim…';
     statusEl.textContent = '';
     statusEl.className = 'form-status';
 
@@ -250,11 +264,11 @@
         statusEl.classList.add('is-error');
       }
     } catch {
-      statusEl.textContent = 'Koneksi terganggu. Silakan hubungi lewat Email atau Discord.';
+      statusEl.textContent = 'Koneksi terganggu. Hubungi lewat Email atau Discord.';
       statusEl.classList.add('is-error');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Kirim Brief Projek';
+      submitBtn.textContent = 'Kirim brief';
     }
   });
 </script>

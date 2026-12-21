@@ -1,16 +1,14 @@
-<span class="live-time" id="liveTime" aria-label="Waktu lokal Makassar">10:00 WITA</span>
+<span class="live-time">
+  <span class="sr-only">Waktu lokal Makassar</span>
+  <span id="liveTime">10:00 WITA</span>
+</span>
 
 <style>
   .live-time {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--accent-text);
-    background: rgba(203, 153, 126, 0.16);
-    border: 1px solid var(--border-light);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
+    color: var(--ink);
   }
 </style>
 
@@ -29,5 +27,5 @@
   }
 
   updateTime();
-  setInterval(updateTime, 30000);
+  setInterval(updateTime, 60000);
 </script>

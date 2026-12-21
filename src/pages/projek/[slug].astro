@@ -22,25 +22,31 @@ const { Content } = await project.render();
 >
   <Navbar isHome={false} />
 
-  <main class="case-study">
+  <main class="case">
     <div class="container case-container">
-      <a href="/#projek" class="back-link">
-        <span aria-hidden="true">←</span> Kembali ke Beranda
+      <a href="/#projek" class="back">
+        <span aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 7h-9M6.5 3l-4 4 4 4" /></svg>
+        </span>
+        Kembali ke beranda
       </a>
 
-      <header class="case-header">
+      <header class="case-head">
         <div class="case-meta">
-          <span class="case-number">{project.data.number}</span>
-          <span class="case-status">{project.data.status}</span>
+          <span class="case-num">{project.data.number}</span>
+          <span class="case-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            {project.data.status}
+          </span>
         </div>
+
         <h1 class="case-title">{project.data.title}</h1>
         <p class="case-stack">{project.data.stack}</p>
         <p class="case-summary">{project.data.summary}</p>
-        <div class="case-tags">
-          {project.data.tags.map((tag) => (
-            <span class="meta-tag">{tag}</span>
-          ))}
-        </div>
+
+        <ul class="tag-row">
+          {project.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
       </header>
 
       <article class="case-body">
@@ -48,25 +54,23 @@ const { Content } = await project.render();
       </article>
 
       <div class="case-actions">
-        <a href="#connect" class="btn-dark">Diskusikan Projek Serupa ↓</a>
-        {project.data.githubUrl && (
-          <a
-            href={project.data.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-          >
-            Lihat GitHub ↗
+        <a href="#connect" class="btn-primary">Diskusikan projek serupa</a>
+
+        {project.data.liveUrl && (
+          <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            Buka Situs
+            <span aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" /></svg>
+            </span>
           </a>
         )}
-        {project.data.liveUrl && (
-          <a
-            href={project.data.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-          >
-            Buka Situs ↗
+
+        {project.data.githubUrl && (
+          <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            Lihat GitHub
+            <span aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" /></svg>
+            </span>
           </a>
         )}
       </div>
@@ -77,34 +81,33 @@ const { Content } = await project.render();
 </BaseLayout>
 
 <style>
-  .case-study {
-    padding: 3rem 0 4rem;
+  .case {
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
   }
 
   .case-container {
-    max-width: 780px;
+    max-width: 720px;
   }
 
-  .back-link {
+  .back {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--accent-text);
+    font-size: 0.875rem;
+    color: var(--pencil-muted);
     text-decoration: none;
     margin-bottom: 2.5rem;
+    transition: color var(--t-fast) var(--ease);
   }
 
-  .back-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .back:hover {
+    color: var(--ink);
   }
 
-  .case-header {
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-light);
-    margin-bottom: 2.5rem;
+  .case-head {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2rem;
   }
 
   .case-meta {
@@ -114,96 +117,131 @@ const { Content } = await project.render();
     margin-bottom: 1rem;
   }
 
-  .case-number {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--accent-text);
+  .case-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--kraft-ink);
   }
 
   .case-status {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--status-green);
-    background: rgba(61, 99, 73, 0.12);
-    border: 1px solid rgba(61, 99, 73, 0.3);
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    color: var(--live);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex-shrink: 0;
   }
 
   .case-title {
-    font-size: 2.8rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 0.5rem;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
   }
 
   .case-stack {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--pencil-muted);
     margin-bottom: 1.25rem;
   }
 
   .case-summary {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.75;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--pencil);
     margin-bottom: 1.5rem;
-  }
-
-  .case-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-
-  .meta-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-dark);
-    background: var(--bg-card);
-    padding: 0.32rem 0.8rem;
-    border-radius: 6px;
-    border: 1px solid var(--border-light);
+    text-wrap: pretty;
   }
 
   .case-body :global(h2) {
-    font-size: 1.45rem;
-    font-weight: 700;
-    margin: 2rem 0 0.85rem;
-    color: var(--text-dark);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 2rem 0 0.75rem;
   }
 
   .case-body :global(p) {
-    color: var(--text-muted);
-    line-height: 1.78;
+    font-size: 0.9375rem;
+    line-height: 1.72;
+    color: var(--pencil);
     margin-bottom: 1rem;
+    text-wrap: pretty;
   }
 
   .case-body :global(ul) {
-    padding-left: 1.25rem;
-    color: var(--text-muted);
-    line-height: 1.78;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
     margin-bottom: 1.5rem;
   }
 
   .case-body :global(li) {
-    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--pencil);
+  }
+
+  .case-body :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background-color: var(--kraft-ink);
+  }
+
+  .case-body :global(strong) {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .case-body :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--ink);
+    background-color: var(--paper-raised);
+    border: 1px solid var(--rule-soft);
+    border-radius: var(--r-tag);
+    padding: 0.1em 0.3em;
   }
 
   .case-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-light);
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
   }
 
-  @media (max-width: 640px) {
-    .case-title {
-      font-size: 2.1rem;
+  .case-actions a {
+    width: auto;
+  }
+
+  @media (max-width: 560px) {
+    .case-actions a {
+      width: 100%;
     }
   }
 </style>

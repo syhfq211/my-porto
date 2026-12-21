@@ -1,36 +1,38 @@
 :root {
-  /* Warm Earthy Palette */
-  --c-terracotta: #cb997e;
-  --c-sand: #eddcd2;
-  --c-cream-soft: #fff1e6;
-  --c-bone: #f0efeb;
-  --c-tan: #ddbea9;
-  --c-sage: #b7b7a4;
+  /* Paper & ink, taken from the print shop: bleached stock, pencil, marker, kraft */
+  --paper: #fafaf8;
+  --paper-raised: #f4f1e9;
+  --paper-sunk: #ebe6db;
+  --ink: #1a1a1a;
+  --ink-raised: #262626;
+  --pencil: #4a4a4a;            /* 8.5:1 on --paper */
+  --pencil-muted: #6b6560;      /* 5.5:1 on --paper, 5.1:1 on raised */
+  --kraft: #c4a77d;
+  --kraft-ink: #7d5f33;         /* 5.7:1 on --paper, 5.2:1 on raised */
+  --kraft-wash: rgba(196, 167, 125, 0.18);
+  --rule: rgba(26, 26, 26, 0.14);
+  --rule-soft: rgba(26, 26, 26, 0.08);
+  --rule-invert: rgba(250, 250, 248, 0.16);
+  --live: #4a6b3f;              /* 5.4:1 on raised */
+  --text-light: #f7f4ec;        /* 15.8:1 on --ink */
 
-  /* Theme Mappings */
-  --bg-main: #fbf8f5;
-  --bg-card: #f5eee7;
-  --bg-dark: #27211e;
-  --text-dark: #231e1a;
-  --text-muted: #5c544e;       /* >= 6.8:1 contrast on --bg-main */
-  --text-light: #fff1e6;
-  --border-light: rgba(165, 165, 141, 0.4);
-  --border-dark: rgba(255, 241, 230, 0.14);
-  --accent: #cb997e;           /* Borders, surfaces & dark bg */
-  --accent-text: #8c4f32;      /* >= 5.6:1 contrast on light bg */
-  --status-green: #3d6349;     /* >= 6.2:1 contrast on light bg */
+  /* Type: the machine's own face, plus mono for anything printed as data */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: 2rem;
+  --space-section: clamp(4rem, 8vw, 7rem);
 
-  /* Spacing & Layout */
-  --container-max: 1080px;
-  --space-section: 6.5rem;
+  /* Shape */
+  --r-tag: 4px;
+  --r-control: 8px;
+  --r-card: 12px;
 
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.2s var(--ease-out-expo);
-  --transition-normal: 0.35s var(--ease-out-expo);
-  --transition-smooth: 0.55s var(--ease-out-expo);
+  /* Motion: one curve, three durations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-base: 200ms;
+  --t-enter: 380ms;
 }
